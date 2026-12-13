@@ -2,6 +2,9 @@ const { contextBridge, ipcRenderer } = require("electron");
 
 contextBridge.exposeInMainWorld("k2", {
   diagnostics: () => ipcRenderer.invoke("app:diagnostics"),
+  checkUpdates: includePrerelease => ipcRenderer.invoke("updates:check", includePrerelease),
+  downloadUpdate: () => ipcRenderer.invoke("updates:download"),
+  clearUpdateOffer: () => ipcRenderer.invoke("updates:clear"),
   pickFile: () => ipcRenderer.invoke("file:pick"),
   pickFiles: () => ipcRenderer.invoke("files:pick"),
   prepareFile: inputPath => ipcRenderer.invoke("file:prepare", inputPath),

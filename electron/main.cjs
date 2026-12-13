@@ -4,6 +4,7 @@ const path = require("path");
 const { spawn } = require("child_process");
 const { pipeline } = require("stream/promises");
 const { pathToFileURL } = require("url");
+const { registerUpdates } = require("./update-controller.cjs");
 
 let mainWindow;
 const jobs = new Map();
@@ -1539,6 +1540,8 @@ async function savePreparedOutput(sessionId) {
     throw error;
   }
 }
+
+registerUpdates({ ipcMain, getWindow: () => mainWindow, app, dialog, shell });
 
 ipcMain.handle("app:diagnostics", async () => ({
   packaged: app.isPackaged,

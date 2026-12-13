@@ -85,6 +85,14 @@
           <a class="download-button" id="download-link" href="#">Descargar</a>
         </section>
 
+        <section class="log-panel" id="updates-panel" hidden aria-labelledby="updates-title">
+          <h2 id="updates-title">Actualizaciones</h2>
+          <label><input type="checkbox" id="updates-beta"> Incluir versiones beta/RC (opcional, solo esta sesión)</label>
+          <button type="button" class="secondary-button" id="updates-check">Comprobar actualización</button>
+          <button type="button" class="secondary-button" id="updates-download" hidden>Abrir descarga manual</button>
+          <p id="updates-status" role="status" aria-live="polite">Canal estable por defecto. No se instala nada automáticamente.</p>
+        </section>
+
         <section class="log-panel collapsed" id="log-panel">
           <div class="panel-heading">
             <h2>Registro técnico</h2>
@@ -98,5 +106,6 @@
       </section>
     </main>
     <script src="./app.js" type="module"></script>
+    <script src="./updates.js" type="module"></script>
   </body>
 </html>
